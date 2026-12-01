@@ -16,20 +16,15 @@ def converting_products(elem):
 
 
 def find_expensive(elem):
-    expensive_list = [(name, price) for name, price in elem if price >= 100000]
+    expensive_list = list(filter(lambda x: x[1] > 100000, elem))
     expensive_list.sort(key=lambda x: (-x[1], x[0]))
     return expensive_list
-
-
-def add_price(total, item):
-    name, price = item
-    return total + price
 
 
 def print_solve(products, expensive, n):
     for name, price in expensive:
         print(f"{name}: {price / 100:.2f}")
-    price_all = reduce(add_price, items, 0)
+    price_all = reduce(lambda total, item: total + item[1], products, 0)
     print(f"Итого: {price_all / 100:.2f}")
     print(f"Некорректных строк: {n-len(products)}")
 
