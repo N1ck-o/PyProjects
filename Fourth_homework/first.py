@@ -4,11 +4,6 @@ from collections import defaultdict
 from datetime import datetime
 
 
-#C:\Users\cross\PycharmProjects\MyProject\access.log
-#C:\Users\cross\PycharmProjects\MyProject\output.txt
-#12/Oct/2025:10:48:52 +0300
-#12/Oct/2025:10:56:35 +0300
-
 LOG_PATTERN = re.compile(r'^\S+\s+\S+\s+\S+\s+\[(?P<time>[^]]+)]\s+"[^"]*"\s+(?P<status>\d{3})\s+(?P<size>\d+|-)')
 TIME_FORMAT = "%d/%b/%Y:%H:%M:%S %z"
 
